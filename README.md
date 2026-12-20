@@ -1,25 +1,19 @@
 # UNIWA Assistant
 
-[Open the university planner](https://todo-amasr.github.io/uniwa-assistant-showcase/)
+[View the university planner showcase](https://todo-amasr.github.io/uniwa-assistant-showcase/)
 
-I built UNIWA Assistant to plan my semester at the University of West Attica. It connects a class timetable with eClass announcements, course materials, assignments and exams.
+I built UNIWA Assistant to keep my timetable, eClass notices, course materials and deadlines together at the University of West Attica.
 
-## Explore the demo
+- [How the planner handles group dates](https://todo-amasr.github.io/uniwa-assistant-showcase/#planner) shows a fictional notice with two exam dates.
+- [Mobile web](https://todo-amasr.github.io/uniwa-assistant-showcase/#courses) shows the Courses and Deadlines views.
+- [Windows screenshots](https://todo-amasr.github.io/uniwa-assistant-showcase/#screens) show the timeline, announcement feed, course library and system map.
 
-- [Calendar](https://todo-amasr.github.io/uniwa-assistant-showcase/#calendar) opens on Tuesday, 16 March 2027. Select a day to see the agenda or add a personal entry.
-- [Feed](https://todo-amasr.github.io/uniwa-assistant-showcase/#feed) includes a midterm with two possible dates. Choose a group in the Optimisation Methods notice and check the matching calendar entry.
-- [Deadlines](https://todo-amasr.github.io/uniwa-assistant-showcase/#deadlines) links each assessment to its sample notice. Search by course or filter the list by type.
-- [Courses](https://todo-amasr.github.io/uniwa-assistant-showcase/#courses) groups timetables, sample notes and assessments by subject.
-- [Study](https://todo-amasr.github.io/uniwa-assistant-showcase/#study) includes three sample physics questions.
+![Deadlines in the Windows app with fictional coursework](assets/work-desktop.png)
 
-## Inside the app
+The Windows app uses Python, FastAPI, SQLite, React and TypeScript. The Android companion uses Kotlin and Jetpack Compose.
 
-[See the v4 screens on Windows and mobile web](https://todo-amasr.github.io/uniwa-assistant-showcase/#workspace)
+This repository contains the public product page and screenshots. All coursework is fictional. The native application, private records and account connections stay outside this repository.
 
-![The v4 Deadlines workspace with fictional exam and assignment dates](assets/work-desktop.png)
+Open `index.html` with the adjacent stylesheet, script and assets to view the page locally.
 
-The Windows host uses Python, FastAPI, SQLite, React and TypeScript. The paired Android companion uses Kotlin and Jetpack Compose.
-
-This is an independent student project by [Theodor Amasralis](https://github.com/TODO-AMASR). This repository contains a standalone browser demonstration and screenshots of the v4 interface. All data is fictional. Changes stay in memory until you refresh. There is no connection to a university account, eClass or an external calendar.
-
-To run the demo locally, open `index.html` with its stylesheet, script and assets in the same folder structure.
+[Theodor Amasralis](https://github.com/TODO-AMASR)
