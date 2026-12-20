@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UNIWA Assistant: an independent Windows and Android engineering prototype shown with fictional coursework.">
+<title>UNIWA Assistant | Project demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:#193125;font:1rem/1.6 system-ui,sans-serif}main,footer{max-width:70rem;margin:auto;padding:2.5rem clamp(1rem,5vw,4rem)}h1,h2{line-height:1.13}h1{font-size:clamp(2.5rem,7vw,5rem);margin:.1em 0 .25em;letter-spacing:-.05em}h2{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 .5em;letter-spacing:-.035em}p{max-width:67ch}a{color:#145a42;text-underline-offset:.2em}a:focus-visible{outline:2px solid #145a42;outline-offset:4px}.eyebrow{font-size:.82rem;text-transform:uppercase;letter-spacing:.11em;font-weight:720}.intro{font-size:1.17rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,17rem);gap:1rem;align-items:start;margin:1.5rem 0}figure{padding:.75rem;margin:0;background:white;border-radius:1rem;border:1px solid #d5dfd7}img{max-width:100%;height:auto;display:block;border:1px solid #e8eee8;border-radius:.5rem}figcaption{font-size:.9rem;margin:.5rem 0 0}section{border-top:1px solid #d5dfd7;margin-top:2rem;padding-top:1.5rem}footer{font-size:.9rem;padding-top:0}@media(max-width:670px){.grid{grid-template-columns:1fr}.phone{max-width:17rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Independent student project · Windows + Android</p>
+<h1>UNIWA Assistant</h1>
+<p class="intro">Organize course announcements, assignments and exams. Open a deadline to see which notice supports it and why it applies to your group.</p>
+</header>
+<section aria-labelledby="example">
+<h2 id="example">One notice, two possible exam dates</h2>
+<p>A fictional notice gives group Α–Γ a Thursday exam and group Δ–Ω a Friday exam. With Α–Γ selected, the Windows workspace and paired Android app show the same Thursday deadline. With no group selected, the demo leaves the exam out of the phone’s Work list instead of guessing.</p>
+<div class="grid">
+<figure>
+<a href="assets/assignments-light.png"><img src="assets/assignments-light.png" width="1200" height="645" alt="Windows Assignments and dates: the demo midterm is shown on Thursday, 18 March, with a link to the original notice."></a>
+<figcaption>Windows · Assignments &amp; dates</figcaption>
+</figure>
+<figure class="phone">
+<a href="assets/phone-work-a-light.png"><img src="assets/phone-work-a-light.png" width="1080" height="2400" alt="Android Work: the same fictional midterm shows Thursday, 18 March, at 17:00."></a>
+<figcaption>Android · Work</figcaption>
+</figure>
+</div>
+<p>These are captures from the running prototype using fictional coursework. This page is a static walkthrough, not a live university service.</p>
+</section>
+<section aria-labelledby="build">
+<h2 id="build">How it was built</h2>
+<p>The Windows workspace uses React and TypeScript with a Python/FastAPI and SQLite backend. The Android companion uses Kotlin and Jetpack Compose. The prototype keeps original notices and attachments with their extracted dates, and separates confirmed work from items that still need checking.</p>
+</section>
+</main>
+<footer><a href="https://github.com/TODO-AMASR/uniwa-assistant-showcase">View the demo repository on GitHub</a> · Application source remains private.</footer>
+</body>
+</html>
