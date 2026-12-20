@@ -1,82 +1,68 @@
 'use strict';
-
 const $ = selector => document.querySelector(selector);
-const groupExamples = {
+const screens = {
+  work: ['Deadlines', 'The timeline shows which exams and assignments fall in the same week. Each date links to the original notice.'],
+  updates: ['Feed', 'The announcement stays next to the extracted deadline. Highlighted words show exactly where the date came from.'],
+  home: ['Courses', 'The course library groups files, announcements and dates by subject. The warning shows what happens when eClass cannot refresh.'],
+  system: ['System', 'In this offline test, the system map shows which connections are down and which tasks are waiting.']
+};
+const dates = {
   a: ['18 March', '17:00 · Hall A · Group Α–Γ'],
   b: ['19 March', '17:00 · Hall A · Group Δ–Ω'],
-  none: ['Needs checking', 'The date stays off your calendar until you confirm your group.']
+  none: ['Needs checking', 'The planner waits for a group before adding the exam.']
 };
-
-const captures = {
-  mobile: {
-    home: ['Courses', 'Each course shows the latest saved date and how many notices are new.'],
-    work: ['Deadlines', 'The next exam and assignment appear above a timeline of the next 30 days.']
-  },
-  desktop: {
-    work: ['Deadlines', 'The timeline groups exams and assignments by day. Each row links to the notice behind the date.'],
-    updates: ['Feed', 'The original eClass announcement appears beside the queue of notices. The highlighted words show where the deadline came from.'],
-    home: ['Courses', 'A saved date stays visible when eClass cannot refresh. A warning tells you when something may be missing.'],
-    system: ['System', 'An offline test of the system map. It shows which connections are down and which tasks are waiting.']
-  }
-};
-
-function bindChoices(key, select) {
-  const buttons = Array.from(document.querySelectorAll('[data-' + key + ']'));
-  buttons.forEach((button, index) => {
+function select(key, update) {
+  const buttons = [...document.querySelectorAll('button[data-' + key + ']')];
+  for (const button of buttons) {
     button.addEventListener('click', () => {
-      buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-      select(button.dataset[key], index);
+      buttons.forEach(b => b.setAttribute('aria-pressed', b === button ? 'true' : 'false'));
+      update(button.dataset[key]);
     });
-  });
+  }
 }
-
-bindChoices('choice', group => {
-  const [date, text] = groupExamples[group];
+function changeScreen(id) {
+  const [title, caption] = screens[id];
+  for (const device of ['desktop','mobile']) {
+    const link = $('.shot.' + device);
+    const img = link.querySelector('img');
+    const label = title + ' on ' + link.dataset.zoom;
+    link.setAttribute('aria-label', 'Enlarge ' + label);
+    link.href = 'assets/' + id + '-' + device + '.png';
+    img.alt = label + '. ' + caption;
+    img.src = link.href;
+  }
+  $('#caption').textContent = caption;
+}
+select('screen', changeScreen);
+select('choice', group => {
+  const [date, text] = dates[group];
   $('#date').textContent = date;
   $('#entry').textContent = text;
-  document.querySelectorAll('[data-match]').forEach(part => {
-    part.classList.toggle('selected', part.dataset.match === group);
-  });
+  document.querySelectorAll('[data-match]').forEach(part => part.classList.toggle('selected',part.dataset.match === group));
 });
-
-for (const device of ['mobile', 'desktop']) {
-  bindChoices(device, (id, index) => {
-    const [title, description] = captures[device][id];
-    const shot = $('#' + device + '-shot');
-    const source = 'assets/' + id + '-' + device + '.png';
-    const platform = device === 'mobile' ? 'mobile web' : 'Windows';
-    const caption = title + ' on ' + platform + '. ' + description;
-    shot.href = source;
-    shot.dataset.caption = caption;
-    const image = shot.querySelector('img');
-    image.alt = caption;
-    image.src = source;
-    $('#' + device + '-description').textContent = description;
-    if (device === 'desktop') $('#current').textContent = '0' + (index + 1) + ' / 04';
+const modal = $('#lightbox');
+const image = $('#dialog-image');
+for (const link of document.querySelectorAll('[data-zoom]')) {
+  link.addEventListener('click', e => {
+    if (!modal.showModal || e.altKey || e.ctrlKey || e.shiftKey || e.metaKey) return;
+    e.preventDefault();
+    $('#open-full').href = link.href;
+    const label = link.getAttribute('aria-label')?.replace(/^Enlarge /, '') || link.dataset.zoom;
+    $('#dialog-title').textContent = label;
+    image.alt = link.querySelector('img')?.alt || label;
+    image.src = link.href;
+    modal.showModal();
+    $('#close').focus();
   });
 }
-
-const dialog = $('#lightbox');
-const image = $('#dialog-image');
-document.querySelectorAll('a[data-caption]').forEach(link => {
-  link.addEventListener('click', event => {
-    if (!dialog.showModal || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
-    event.preventDefault();
-    dialog.classList.toggle('landscape', link.href.endsWith('-desktop.png'));
-    $('#open-full').href = link.href;
-    image.src = link.href;
-    image.alt = link.dataset.caption;
-    $('#dialog-caption').textContent = link.dataset.caption;
-    dialog.showModal();
-    $('.close-dialog').focus();
-  });
+$('#close').addEventListener('click', () => modal.close());
+modal.addEventListener('click', event => {
+  const r = modal.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) modal.close();
 });
-$('.close-dialog').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => {
-  if (event.target !== dialog) return;
-  const r = dialog.getBoundingClientRect();
-  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
-});
-const oldAnchors = {workspace:'screens', calendar:'planner', feed:'planner', deadlines:'screens', study:'courses', system:'project', you:'about'};
+const oldLinks = {workspace:'screens',calendar:'planner',feed:'screens',deadlines:'screens',study:'courses',system:'screens',you:'about',project:'about'};
 const anchor = location.hash.slice(1);
-if (Object.hasOwn(oldAnchors, anchor)) location.replace('#' + oldAnchors[anchor]);
+if (Object.hasOwn(oldLinks, anchor)) {
+  if (anchor === 'feed' || anchor === 'system') $('[data-screen="' + (anchor === 'feed' ? 'updates' : 'system') + '"]').click();
+  location.replace('#' + oldLinks[anchor]);
+}

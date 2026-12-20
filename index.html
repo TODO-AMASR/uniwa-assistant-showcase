@@ -3,194 +3,114 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#12231b">
-  <meta name="color-scheme" content="dark">
-  <title>UNIWA Assistant · A university planner</title>
-  <meta name="description" content="Plan your semester with your timetable, eClass notices, course files and deadlines in one place. A university planner built by Theodor Amasralis.">
-  <meta property="og:title" content="UNIWA Assistant · Your semester, one week at a time.">
-  <meta property="og:description" content="A university planner for the University of West Attica. Explore the real screens and see how a notice becomes a calendar entry.">
+  <meta name="theme-color" content="#101216">
+  <title>UNIWA Assistant — University planner by Theodor Amasralis</title>
+  <meta name="description" content="A university planner for timetables, eClass announcements, course materials and deadlines. An independent project by Theodor Amasralis at the University of West Attica.">
   <meta property="og:image" content="https://todo-amasr.github.io/uniwa-assistant-showcase/assets/work-desktop.png">
-  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=folio">
+  <link rel="stylesheet" href="showcase.css?v=folio2">
   <link rel="canonical" href="https://todo-amasr.github.io/uniwa-assistant-showcase/">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="showcase.css?v=semester1">
-  <script src="showcase.js?v=semester1" defer></script>
+  <script defer src="showcase.js?v=folio2"></script>
 </head>
 <body id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header wrap">
-  <a class="brand" href="#top" aria-label="UNIWA Assistant home"><span class="ring" aria-hidden="true"></span><span>UNIWA <span class="ex">Assistant</span></span></a>
-  <nav aria-label="Main navigation">
-    <a href="#planner">The planner</a>
-    <a href="#screens">App screens</a>
-    <a href="#about">About</a>
+<a class="skip" href="#main">Skip to project</a>
+<header class="wrap mast">
+  <a class="byline" href="https://github.com/TODO-AMASR"><img src="assets/mark.svg?v=folio" width="32" height="32" alt="">Theodor Amasralis</a>
+  <nav aria-label="Project">
+    <a href="#screens">Screens</a><a href="#planner">How it works</a><a href="#about">Development</a>
+    <a href="https://github.com/TODO-AMASR/uniwa-assistant-showcase" class="repo">GitHub<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 3H3v10h10V9M9 2h5v5M14 2 7 9"/></svg></a>
   </nav>
-  <a class="nav-download" href="https://github.com/TODO-AMASR/uniwa-assistant-showcase">View on GitHub <span aria-hidden="true">↗</span></a>
 </header>
-
 <main id="main">
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>A university planner</p>
-      <h1 id="hero-title">Your semester,<br> one week<br> <em>at a time.</em></h1>
-      <p class="hero-description">Plan around lectures, labs and exams. UNIWA Assistant brings your timetable, eClass announcements and course files together so you can see what’s coming up.</p>
-      <div class="hero-cta">
-        <a class="button primary" href="#screens"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8M3 13h18"/></svg>View app screens</a>
-        <a class="text-link" href="#planner">See how it works <span aria-hidden="true">↓</span></a>
+  <section class="wrap intro" aria-labelledby="title">
+    <div><p class="category">University planner</p><h1 id="title">UNIWA Assistant</h1></div>
+    <p class="abstract">I built UNIWA Assistant to see my timetable, eClass notices, course files and deadlines together at the University of West Attica.</p>
+  </section>
+  <section class="wrap gallery" id="screens" aria-label="App screenshots">
+    <div class="picker">
+      <div class="views" role="group" aria-label="Choose a screen">
+        <button type="button" data-screen="work" aria-pressed="true">Deadlines</button>
+        <button type="button" data-screen="updates" aria-pressed="false">Feed</button>
+        <button type="button" data-screen="home" aria-pressed="false">Courses</button>
+        <button type="button" data-screen="system" aria-pressed="false">System</button>
       </div>
-      <p class="micro">Windows <span>·</span> Android companion <span>·</span> University of West Attica</p>
+      <span class="view-note">Windows and mobile web</span>
     </div>
-    <figure class="hero-showcase">
-      <div class="showcase-top"><span class="eyebrow">Your week ahead</span><span class="tiny-ring" aria-hidden="true"></span></div>
-      <a class="detail-shot exam-shot" href="assets/work-mobile.png" data-caption="The Deadlines screen shows the next exam, the next assignment and the month ahead." aria-label="See the full Deadlines screen">
-        <img src="assets/work-mobile.png" alt="Strength of Materials midterm on Wednesday 16 December at 11 in the morning." width="390" height="844" fetchpriority="high">
-      </a>
-      <div class="showcase-caption"><span>01</span> The next exam.<span class="hairline"></span></div>
-      <a class="detail-shot month-shot" href="assets/work-mobile.png" data-caption="Exams and assignments over the next 30 days, grouped by date." aria-label="See the full 30-day timeline">
-        <img src="assets/work-mobile.png" alt="A 30-day timeline of upcoming exams and assignments." width="390" height="844">
-      </a>
-      <div class="showcase-caption"><span>02</span> The next 30 days.<span class="hairline"></span></div>
-      <figcaption>Actual app screens. Fictional coursework.</figcaption>
+    <figure>
+      <div class="board">
+        <a class="desktop shot" href="assets/work-desktop.png" data-zoom="Windows" aria-label="Enlarge Deadlines on Windows">
+          <img width="1366" height="768" src="assets/work-desktop.png" alt="The Windows app with the next exam, next assignment and deadlines by course." fetchpriority="high">
+        </a>
+        <a class="mobile shot" href="assets/work-mobile.png" data-zoom="Mobile web" aria-label="Enlarge Deadlines on mobile web">
+          <img width="390" height="844" src="assets/work-mobile.png" alt="A narrow view of the same deadlines with a 30-day timeline." fetchpriority="high">
+        </a>
+      </div>
+      <figcaption><p id="caption" aria-live="polite">The timeline shows which exams and assignments fall in the same week. Each date links to the original notice.</p>
+      <span class="zoom-hint"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M5 8h6M8 5v6M13 13l5 5"/></svg>Select a screen to enlarge</span></figcaption>
     </figure>
   </section>
 
-  <section class="widget-notes wrap" aria-label="Planner features">
-    <p><span class="small-symbol circle" aria-hidden="true"></span>See classes and deadlines together</p>
-    <p><span class="small-symbol diamond" aria-hidden="true"></span>Check dates against the original notice</p>
-    <p><span class="small-symbol square" aria-hidden="true"></span>Find materials by course</p>
-  </section>
-
-  <section class="section-pad wrap" id="planner" aria-labelledby="planner-title">
-    <div class="section-heading">
-      <p class="eyebrow">01 / From eClass to your calendar</p>
-      <h2 id="planner-title">Two exam dates.<br> <span>Which one is yours?</span></h2>
-      <p>A lecturer can post dates for several groups in a single announcement. UNIWA Assistant keeps the original text beside the date and checks which group you’re in before adding an exam to your calendar.</p>
-    </div>
-    <div class="system-grid">
-      <figure class="account-visual">
-        <a class="phone" href="assets/updates-mobile.png" data-caption="Feed on mobile web. The highlighted date and time come from the original Greek assignment notice.">
-          <img src="assets/updates-mobile.png" alt="The Feed shows a Numerical Analysis assignment with the original eClass notice and highlighted due date." width="390" height="844" loading="lazy">
-          <span class="enlarge" aria-hidden="true">↗</span>
-        </a>
-        <figcaption class="image-caption">A due date beside the original Greek notice.</figcaption>
-      </figure>
-      <div class="split-demo">
-        <div class="demo-heading"><p class="eyebrow">Try an example</p><span class="demo-label">Fictional notice</span></div>
-        <h3>Optimisation Methods</h3>
-        <p class="notice-text" lang="el">Η πρόοδος θα γίνει <mark class="selected" data-match="a">στις 18 Μαρτίου για την ομάδα Α–Γ</mark> και <mark data-match="b">στις 19 Μαρτίου για την ομάδα Δ–Ω</mark>. Ώρα έναρξης 17:00, αίθουσα Α.</p>
-        <p class="small-copy">Group Α–Γ sits the midterm on 18 March and group Δ–Ω on 19 March. Both start at 17:00 in Hall A.</p>
-        <p class="demo-prompt" id="group-label">Choose your group</p>
-        <div class="segmented" role="group" aria-labelledby="group-label">
-          <button type="button" data-choice="a" aria-pressed="true">Α–Γ</button>
-          <button type="button" data-choice="b" aria-pressed="false">Δ–Ω</button>
-          <button type="button" data-choice="none" aria-pressed="false">Not sure</button>
+  <div class="paper">
+    <section class="wrap story" id="planner" aria-labelledby="planner-title">
+      <div class="story-intro">
+        <p class="category">Planning the week</p>
+        <h2 id="planner-title">Where does a deadline come from?</h2>
+        <p>A timetable tells me when a class meets. A lecturer might put the next assignment in eClass and publish a separate exam date for each group.</p>
+        <p>I designed the planner to keep each date attached to its source. When a notice lists two groups, I can check the original wording before the exam goes on my calendar.</p>
+      </div>
+      <div class="example">
+        <div class="example-head"><strong>Optimisation Methods</strong><span>Sample notice</span></div>
+        <blockquote lang="el">Η πρόοδος θα γίνει <mark data-match="a" class="selected">στις 18 Μαρτίου για την ομάδα Α–Γ</mark> και <mark data-match="b">στις 19 Μαρτίου για την ομάδα Δ–Ω</mark>. Ώρα έναρξης 17:00, αίθουσα Α.</blockquote>
+        <p class="translation">Group Α–Γ takes the midterm on 18 March and group Δ–Ω on 19 March. Both start at 17:00 in Hall A.</p>
+        <div class="choice"><span id="choose">Group</span>
+          <div role="group" aria-labelledby="choose">
+            <button type="button" data-choice="a" aria-pressed="true">Α–Γ</button>
+            <button type="button" data-choice="b" aria-pressed="false">Δ–Ω</button>
+            <button type="button" data-choice="none" aria-pressed="false">Not sure</button>
+          </div>
         </div>
         <div class="result" aria-live="polite" aria-atomic="true">
-          <p class="eyebrow">Calendar entry</p>
-          <p class="result-date" id="date">18 March</p>
-          <p class="result-detail" id="entry">17:00 · Hall A · Group Α–Γ</p>
+          <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
+          <div><strong id="date">18 March</strong><span id="entry">17:00 · Hall A · Group Α–Γ</span></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="everyday section-pad" id="courses" aria-labelledby="courses-title">
-    <div class="wrap everyday-grid">
-      <div class="everyday-copy">
-        <p class="eyebrow">02 / Between classes</p>
-        <h2 id="courses-title">Pick a course.<br> <span>See what’s new.</span></h2>
-        <p>Open CAD/CAM to find the latest drawing assignment, the files you’ve saved and any new announcements. Switch to Deadlines to see how it fits around the rest of your week.</p>
-        <div class="screen-choices" role="group" aria-label="Mobile web screenshots">
-          <button type="button" data-mobile="home" aria-pressed="true">Courses</button>
-          <button type="button" data-mobile="work" aria-pressed="false">Deadlines</button>
-        </div>
-        <p class="screen-description" aria-live="polite" id="mobile-description">Each course shows the latest saved date and how many notices are new.</p>
-        <ul class="plain-list">
-          <li>Keep lecture files and personal notes with each course</li>
-          <li>Open the eClass source behind an assignment</li>
-          <li>Start a study session from an upcoming exam</li>
-        </ul>
-      </div>
-      <div class="form-visual">
-        <a class="phone form-phone" id="mobile-shot" href="assets/home-mobile.png" data-caption="Courses on mobile web. Each course shows the latest saved date and how many notices are new.">
-          <img src="assets/home-mobile.png" alt="The Courses screen with CAD/CAM, Strength of Materials and Numerical Analysis." width="390" height="844" loading="lazy">
-          <span class="enlarge" aria-hidden="true">↗</span>
+    </section>
+    <section class="wrap library" id="courses" aria-labelledby="course-title">
+      <div class="detail">
+        <a href="assets/home-mobile.png" data-zoom="Courses on mobile web" aria-label="Enlarge the Courses screenshot">
+          <img src="assets/home-mobile.png" width="390" height="844" loading="lazy" alt="Course library with saved dates, new notice counts and course files.">
         </a>
-        <span class="side-note">UNIWA Assistant · Mobile web</span>
       </div>
-    </div>
-  </section>
-
-  <section class="wrap section-pad" id="screens" aria-labelledby="screens-title">
-    <div class="section-heading">
-      <p class="eyebrow">03 / The Windows app</p>
-      <h2 id="screens-title">The semester<br> <span>on a bigger screen.</span></h2>
-      <p>Check the next 30 days, trace a deadline back to eClass or look through all your courses. Select a screen to see it in detail.</p>
-    </div>
-    <div class="screen-choices gallery-choices" role="group" aria-label="Windows screenshots">
-      <button type="button" data-desktop="work" aria-pressed="true">Deadlines</button>
-      <button type="button" data-desktop="updates" aria-pressed="false">Feed</button>
-      <button type="button" data-desktop="home" aria-pressed="false">Courses</button>
-      <button type="button" data-desktop="system" aria-pressed="false">System</button>
-    </div>
-    <figure class="desktop">
-      <a class="phone" id="desktop-shot" href="assets/work-desktop.png" data-caption="Deadlines on Windows. The timeline groups exams and assignments by day. Each row links to the notice behind the date.">
-        <img src="assets/work-desktop.png" alt="The Windows Deadlines screen with a timeline and a list of exams and assignments." width="1366" height="768" loading="lazy">
-        <span class="enlarge" aria-hidden="true">↗</span>
-      </a>
-      <figcaption class="showcase-caption"><span id="current">01 / 04</span><span id="desktop-description" aria-live="polite">The timeline groups exams and assignments by day. Each row links to the notice behind the date.</span><span class="hairline"></span></figcaption>
-    </figure>
-  </section>
-
-  <section class="principles section-pad" id="about" aria-labelledby="about-title">
-    <div class="wrap principles-inner">
-      <p class="eyebrow">Why I built UNIWA Assistant</p>
-      <h2 id="about-title">My timetable was<br> only half the story.</h2>
-      <p class="principle-follow">It told me where to be. The deadlines,<br> files and last-minute changes were in eClass.</p>
-      <div class="principle-bottom"><span class="outline-circle" aria-hidden="true"></span>
-        <p>I built a planner that keeps the two together.<br>Theodor Amasralis · University of West Attica</p>
+      <div>
+        <p class="category">Course library</p>
+        <h2 id="course-title">Between lectures</h2>
+        <p>Before a CAD/CAM lab, I can check which drawing is due, open the latest announcement and find the files for that course.</p>
+        <p>The course list shows the last saved date. If an eClass refresh fails, a warning tells me that newer information may be missing.</p>
+        <a href="assets/home-desktop.png" data-zoom="Courses on Windows" class="underline">View the Windows course library</a>
       </div>
-    </div>
-  </section>
-
-  <section class="privacy-section section-pad wrap" aria-labelledby="project-title" id="project">
+    </section>
+  </div>
+  <section class="wrap about" id="about" aria-labelledby="about-title">
     <div>
-      <p class="eyebrow">04 / Behind the project</p>
-      <h2 id="project-title">On my PC<br> <span>and on my phone.</span></h2>
-      <p class="privacy-promise">An independent student project at the University of West Attica.</p>
+      <p class="category">Development</p>
+      <h2 id="about-title">How I built it</h2>
+      <p>UNIWA Assistant is an independent student project. The Windows app runs on my PC and pairs with an Android companion.</p>
     </div>
-    <div class="privacy-detail">
-      <p>The Windows app brings together eClass notices, course files and the calendar. I built the interface in React and TypeScript, with a Python and FastAPI backend and a local SQLite database.</p>
-      <p>The Android companion uses Kotlin and Jetpack Compose. The narrow screenshots on this page show the mobile web layout.</p>
-      <div class="privacy-boundary"><span class="tiny-ring" aria-hidden="true"></span><p>The app and student records are private. This public showcase uses fictional coursework and has no connection to a university account.</p></div>
-      <a class="text-link" href="assets/system-mobile.png" data-caption="The mobile web system map during an offline test. The status shows which services are disconnected and which tasks are waiting.">See the system map <span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
-  <section class="download-section wrap" aria-label="Project links">
-    <div class="download-brand">
-      <span class="ring" aria-hidden="true"></span>
-      <div><p class="eyebrow">Project by Theodor Amasralis</p><h2>UNIWA Assistant</h2></div>
-    </div>
-    <div class="download-actions">
-      <a class="button primary" href="https://github.com/TODO-AMASR/uniwa-assistant-showcase">View the showcase on GitHub <span aria-hidden="true">↗</span></a>
+    <div class="notes">
+      <dl>
+        <div><dt>Interface</dt><dd>React and TypeScript</dd></div>
+        <div><dt>Local backend</dt><dd>Python, FastAPI and SQLite</dd></div>
+        <div><dt>Android</dt><dd>Kotlin and Jetpack Compose</dd></div>
+      </dl>
+      <p>These are real Windows and mobile web screenshots with fictional coursework. The application code and student records stay private.</p>
+      <a class="underline" href="https://github.com/TODO-AMASR/uniwa-assistant-showcase">Showcase on GitHub</a>
     </div>
   </section>
 </main>
-<footer class="site-footer wrap">
-  <div>
-    <a class="brand" href="#top"><span class="ring" aria-hidden="true"></span>UNIWA Assistant</a>
-    <p>Created by <a href="https://github.com/TODO-AMASR">Theodor Amasralis</a>.</p>
-  </div>
-  <nav aria-label="Footer navigation">
-    <a href="#planner">The planner</a><a href="#courses">Courses</a><a href="#screens">App screens</a>
-  </nav>
-  <p class="footer-note">Another project<br><a href="https://todo-amasr.github.io/surviveEX/">surviveEX</a></p>
-</footer>
-<dialog class="image-dialog" id="lightbox" aria-label="Enlarged app screenshot">
-  <a id="open-full" href="assets/work-desktop.png" target="_blank" rel="noopener">Open full size <span aria-hidden="true">↗</span></a>
-  <button type="button" class="close-dialog" aria-label="Close enlarged screenshot">Close <span aria-hidden="true">×</span></button>
+<footer class="wrap"><a href="https://github.com/TODO-AMASR">Theodor Amasralis</a><a href="#top">Back to top</a></footer>
+<dialog id="lightbox" aria-label="Enlarged app screenshot">
+  <header><span id="dialog-title"></span><a id="open-full" href="assets/work-desktop.png" target="_blank" rel="noopener">Full size</a><button type="button" id="close" aria-label="Close screenshot">Close</button></header>
   <img id="dialog-image" alt="">
-  <p id="dialog-caption"></p>
 </dialog>
 </body>
 </html>

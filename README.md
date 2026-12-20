@@ -1,12 +1,10 @@
 # UNIWA Assistant
 
-[View the university planner showcase](https://todo-amasr.github.io/uniwa-assistant-showcase/)
+[University planner showcase](https://todo-amasr.github.io/uniwa-assistant-showcase/)
 
 I built UNIWA Assistant to keep my timetable, eClass notices, course materials and deadlines together at the University of West Attica.
 
-- [How the planner handles group dates](https://todo-amasr.github.io/uniwa-assistant-showcase/#planner) shows a fictional notice with two exam dates.
-- [Mobile web](https://todo-amasr.github.io/uniwa-assistant-showcase/#courses) shows the Courses and Deadlines views.
-- [Windows screenshots](https://todo-amasr.github.io/uniwa-assistant-showcase/#screens) show the timeline, announcement feed, course library and system map.
+[View the Windows and mobile web screenshots](https://todo-amasr.github.io/uniwa-assistant-showcase/#screens) or [see how a group affects an exam date](https://todo-amasr.github.io/uniwa-assistant-showcase/#planner).
 
 ![Deadlines in the Windows app with fictional coursework](assets/work-desktop.png)
 
