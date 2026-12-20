@@ -1,21 +1,17 @@
 # UNIWA Assistant
 
-An independent student engineering project for organizing course announcements, assignments and exam dates. When a deadline appears, you can open the original notice and see why it applies to your group.
+[Open the interactive showcase](https://todo-amasr.github.io/uniwa-assistant-showcase/)
 
-## One notice, two possible exam dates
+An independent student engineering project for organising coursework, announcements and deadlines at the University of West Attica. The Windows host uses Python, FastAPI, SQLite, React and TypeScript. The paired Android companion uses Kotlin and Jetpack Compose.
 
-In the demo, a fictional notice gives students in group Α–Γ a Thursday exam and students in group Δ–Ω a Friday exam. Set the group in the Windows workspace and the matching date appears in Assignments & dates. The Android companion shows the same date after pairing. If the group is unknown, the demo leaves the exam date out of the phone’s Work list rather than guessing; the exam PDF remains available as course material.
+![The v4 Deadlines workspace with fictional exam and assignment dates](assets/work-desktop.png)
 
-![Windows Assignments & dates screen with a verified demo midterm and links to the original notice](assets/assignments-light.png)
+## Try the examples
 
-[See the same demo midterm in the Android Work screen](assets/phone-work-a-light.png).
+- Choose a group in the sample eClass notice. Compare the highlighted sentence with the exam date, then leave the group unset to see what needs review. The original Greek text and its English translation are available.
+- [Explore the v4 workspace](https://todo-amasr.github.io/uniwa-assistant-showcase/#workspace) on Windows or switch to its mobile web layout. Select a screenshot to enlarge it.
+- Try three sample physics questions inspired by Quick Study on Android.
 
-## What the prototype does
+The captures show the v4 web interface with synthetic coursework. The mobile screenshots show the responsive workspace. The date selector and practice questions are browser demonstrations. This is an independent student project. The demo contains no live student records, credentials, private application code or installers.
 
-- Keeps original notices and attachments alongside course files and the extracted dates.
-- Shows confirmed work separately from items that still need a date or applicability check.
-- Pairs a Windows workspace with a Kotlin Android app. The native screens above were captured from the prototype using fictional coursework; they are not mockups.
-
-The Windows workspace uses React and TypeScript with a Python/FastAPI and SQLite backend. The Android app uses Kotlin and Jetpack Compose.
-
-This is a student-built prototype, not an official university service. The portfolio contains no live student data, credentials or application source.
+To run it locally, open `index.html` with the assets, stylesheet and script in the same folder structure.

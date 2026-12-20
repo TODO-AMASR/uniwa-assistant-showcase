@@ -3,39 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="UNIWA Assistant: an independent Windows and Android engineering prototype shown with fictional coursework.">
-<title>UNIWA Assistant | Project demo</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:#193125;font:1rem/1.6 system-ui,sans-serif}main,footer{max-width:70rem;margin:auto;padding:2.5rem clamp(1rem,5vw,4rem)}h1,h2{line-height:1.13}h1{font-size:clamp(2.5rem,7vw,5rem);margin:.1em 0 .25em;letter-spacing:-.05em}h2{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 .5em;letter-spacing:-.035em}p{max-width:67ch}a{color:#145a42;text-underline-offset:.2em}a:focus-visible{outline:2px solid #145a42;outline-offset:4px}.eyebrow{font-size:.82rem;text-transform:uppercase;letter-spacing:.11em;font-weight:720}.intro{font-size:1.17rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,17rem);gap:1rem;align-items:start;margin:1.5rem 0}figure{padding:.75rem;margin:0;background:white;border-radius:1rem;border:1px solid #d5dfd7}img{max-width:100%;height:auto;display:block;border:1px solid #e8eee8;border-radius:.5rem}figcaption{font-size:.9rem;margin:.5rem 0 0}section{border-top:1px solid #d5dfd7;margin-top:2rem;padding-top:1.5rem}footer{font-size:.9rem;padding-top:0}@media(max-width:670px){.grid{grid-template-columns:1fr}.phone{max-width:17rem}}
-</style>
+<meta name="theme-color" content="#101823">
+<meta name="color-scheme" content="dark">
+<title>UNIWA Assistant | Know what’s due. See the source.</title>
+<meta name="description" content="Try a student-built planner for Windows and Android. See how one course notice becomes the right exam date for your group.">
+<meta property="og:title" content="UNIWA Assistant">
+<meta property="og:description" content="Follow an exam date from the original announcement to your phone. An independent student project.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://todo-amasr.github.io/uniwa-assistant-showcase/assets/work-desktop.png">
+<link rel="canonical" href="https://todo-amasr.github.io/uniwa-assistant-showcase/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="showcase.css">
+<script src="showcase.js" defer></script>
 </head>
-<body>
-<main>
-<header>
-<p class="eyebrow">Independent student project · Windows + Android</p>
-<h1>UNIWA Assistant</h1>
-<p class="intro">Organize course announcements, assignments and exams. Open a deadline to see which notice supports it and why it applies to your group.</p>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4.5 6 4 2 4v15c4 0 7 .5 10 2 3-1.5 6-2 10-2V4c-4 0-7 .5-10 2zm0 0v15"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M7 21h10m-5-4v4"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M13 3H5v18h14V9zm0 0v6h6M9 13h6m-6 4h4"/></symbol>
+</defs></svg>
+<header class="wrap bar">
+<a class="brand" href="#top"><img src="assets/mark.svg" width="39" height="39" alt=""><span>UNIWA <b>Assistant</b></span></a>
+<nav aria-label="Main"><a href="#demo">Try it</a><a href="#workspace">Workspace</a><a href="#study">Study</a></nav>
+<a href="#build" class="outline">How it works</a>
 </header>
-<section aria-labelledby="example">
-<h2 id="example">One notice, two possible exam dates</h2>
-<p>A fictional notice gives group Α–Γ a Thursday exam and group Δ–Ω a Friday exam. With Α–Γ selected, the Windows workspace and paired Android app show the same Thursday deadline. With no group selected, the demo leaves the exam out of the phone’s Work list instead of guessing.</p>
-<div class="grid">
-<figure>
-<a href="assets/assignments-light.png"><img src="assets/assignments-light.png" width="1200" height="645" alt="Windows Assignments and dates: the demo midterm is shown on Thursday, 18 March, with a link to the original notice."></a>
-<figcaption>Windows · Assignments &amp; dates</figcaption>
-</figure>
-<figure class="phone">
-<a href="assets/phone-work-a-light.png"><img src="assets/phone-work-a-light.png" width="1080" height="2400" alt="Android Work: the same fictional midterm shows Thursday, 18 March, at 17:00."></a>
-<figcaption>Android · Work</figcaption>
-</figure>
-</div>
-<p>These are captures from the running prototype using fictional coursework. This page is a static walkthrough, not a live university service.</p>
+<main id="main">
+<section class="hero wrap" aria-labelledby="main-title">
+  <div class="intro">
+    <p class="eyebrow">Student-built study planner</p>
+    <h1 id="main-title">Know what’s due.<br><em>See the source.</em></h1>
+    <p class="lead">Bring course files, eClass notices and deadlines together. Find the exam date for your group and open the announcement behind it.</p>
+    <div class="actions"><a class="primary" href="#demo"><svg aria-hidden="true"><use href="#book"/></svg>Try the demo</a><a class="plain" href="#workspace">Explore the app</a></div>
+    <p class="micro">Windows and Android prototype. Fictional course data.</p>
+  </div>
+  <div class="stage">
+    <div class="backdrop"></div>
+    <button class="hero-pc shot" type="button" aria-label="Enlarge Windows assignments screenshot" data-caption="Deadlines on Windows">
+      <img src="assets/work-desktop.png" width="1366" height="768" fetchpriority="high" alt="Deadlines in the Windows workspace with upcoming exams, assignments and a 30-day timeline.">
+    </button>
+    <button class="hero-mobile handset shot" type="button" aria-label="Enlarge the mobile web layout" data-caption="Deadlines in the mobile web layout"><img src="assets/work-mobile.png" width="390" height="844" alt="The same upcoming exam and assignment in the mobile web layout."></button>
+    <div class="stage-label"><svg aria-hidden="true"><use href="#screen"/></svg>Windows <span></span><svg aria-hidden="true"><use href="#phone"/></svg>Mobile web</div>
+  </div>
 </section>
-<section aria-labelledby="build">
-<h2 id="build">How it was built</h2>
-<p>The Windows workspace uses React and TypeScript with a Python/FastAPI and SQLite backend. The Android companion uses Kotlin and Jetpack Compose. The prototype keeps original notices and attachments with their extracted dates, and separates confirmed work from items that still need checking.</p>
+<section class="band" id="demo" aria-labelledby="demo-h">
+  <div class="wrap row demo">
+    <div class="demo-copy">
+      <p class="eyebrow">Interactive example</p>
+      <h2 id="demo-h">One notice.<br><em>Two exam dates.</em></h2>
+      <p>Which date belongs in your calendar? Choose a student group to see how this sample announcement becomes a personal deadline.</p>
+      <div class="switch" role="group" aria-label="Choose a student group">
+        <button type="button" data-choice="a" aria-pressed="true">Group Α–Γ</button>
+        <button type="button" data-choice="d" aria-pressed="false">Group Δ–Ω</button>
+        <button type="button" data-choice="unknown" aria-pressed="false">Not set</button>
+      </div>
+      <article class="notice">
+        <div class="notice-top"><span><svg aria-hidden="true"><use href="#file"/></svg>eClass</span><button type="button" id="lang" aria-label="Show notice in Greek">Ελληνικά</button></div>
+        <div id="notice-copy" lang="en"><h3 id="subject">First midterm</h3>
+        <p data-row="a" class="matched">Group Α–Γ sits the exam on Thursday, 18 March 2027 at 17:00.</p>
+        <p data-row="d">Group Δ–Ω sits the exam on Friday, 19 March 2027 at 17:00.</p></div>
+        <p class="attachment"><svg aria-hidden="true"><use href="#file"/></svg><span lang="el">Ύλη προόδου.pdf</span></p>
+      </article>
+    </div>
+    <div class="result" aria-live="polite" aria-atomic="true">
+      <div class="result-top"><span>Personal deadline</span><strong id="status">Source checked</strong></div>
+      <div id="when"><div class="month" id="month">March 2027</div><div class="date" id="day">18</div>
+      <h3 id="date-label">Thursday at 17:00</h3></div>
+      <div class="week" id="week" aria-hidden="true"><span>15</span><span>16</span><span>17</span><span class="active">18</span><span>19</span><span>20</span><span>21</span></div>
+      <p id="reason">Group Α–Γ takes the Thursday exam. The attached PDF stays in the course library.</p>
+    </div>
+  </div>
+</section>
+<section id="workspace" class="wrap section" aria-labelledby="desktop-h">
+  <p class="eyebrow">Explore the v4 workspace</p>
+  <h2 id="desktop-h">From the feed <em>to your deadlines.</em></h2>
+  <div class="workspace-grid">
+    <div class="pickers" role="group" aria-label="App screens">
+      <button type="button" data-pc="updates" aria-pressed="true">Feed</button>
+      <button type="button" data-pc="work" aria-pressed="false">Deadlines</button>
+      <button type="button" data-pc="home" aria-pressed="false">Courses</button>
+      <button type="button" data-pc="system" aria-pressed="false">System</button>
+    </div>
+    <div class="mode switch" role="group" aria-label="Screen size">
+      <button type="button" data-device="desktop" aria-pressed="true"><svg aria-hidden="true"><use href="#screen"/></svg>Windows</button>
+      <button type="button" data-device="mobile" aria-pressed="false"><svg aria-hidden="true"><use href="#phone"/></svg>Mobile web</button>
+    </div>
+    <figure>
+      <button type="button" class="desktop shot" id="pc-view" aria-label="Enlarge selected screen" data-caption="Feed on Windows">
+        <img id="pc-screen" src="assets/updates-desktop.png" width="1366" height="768" alt="The Feed highlights the due date in an example exercise announcement." loading="lazy">
+        <span class="max"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+      </button>
+      <figcaption id="pc-caption" aria-live="polite">Read an announcement with the deadline highlighted. Mark it done, put it aside or flag that it belongs to another group.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="study" class="band" aria-labelledby="study-h">
+  <div class="wrap row study">
+    <div class="study-copy">
+      <p class="eyebrow">Quick Study on Android</p>
+      <h2 id="study-h">A little practice<br><em>between classes.</em></h2>
+      <p>The Android companion keeps practice questions close at hand. A home-screen widget lets you check an answer without opening the whole workspace.</p>
+      <p class="micro">Try this browser example with three sample physics questions.</p>
+    </div>
+    <div class="quiz">
+      <div class="quiz-top"><svg aria-hidden="true"><use href="#book"/></svg>General Physics <span id="counter">1 of 3</span></div>
+      <h3 id="question">Which unit measures force?</h3>
+      <div id="options" class="switch" role="group" aria-labelledby="question">
+        <button type="button" data-answer="0" aria-pressed="false">Joule</button>
+        <button type="button" data-answer="1" aria-pressed="false">Newton</button>
+        <button type="button" data-answer="2" aria-pressed="false">Watt</button>
+      </div>
+      <p role="status" id="feedback">Choose an answer to check it.</p>
+      <button class="plain" id="next" type="button">Next question</button>
+    </div>
+  </div>
+</section>
+<section id="build" class="wrap section build" aria-labelledby="build-h">
+  <div><p class="eyebrow">Inside the prototype</p><h2 id="build-h">Where the<br><em>date comes from.</em></h2>
+  <button type="button" class="plain" id="show-map">View the system map</button></div>
+  <dl>
+    <div><dt>Keep the original</dt><dd>A Python and FastAPI service on Windows keeps a copy of the course notice and attachments. SQLite links each date to its source passage.</dd></div>
+    <div><dt>Check who it applies to</dt><dd>The React and TypeScript workspace shows dates for your group. If the evidence is unclear, the item stays in review.</dd></div>
+    <div><dt>Continue on Android</dt><dd>The Kotlin and Jetpack Compose app pairs with the Windows host. Cached coursework stays available when the phone is offline.</dd></div>
+  </dl>
 </section>
 </main>
-<footer><a href="https://github.com/TODO-AMASR/uniwa-assistant-showcase">View the demo repository on GitHub</a> · Application source remains private.</footer>
-</body>
-</html>
+<footer><div class="wrap">
+<div class="footer-head"><a class="brand" href="#top"><img src="assets/mark.svg" width="35" height="35" alt="">UNIWA Assistant</a>
+<a class="outline" href="https://github.com/TODO-AMASR/uniwa-assistant-showcase">View showcase on GitHub</a></div>
+<p>An independent project by <a href="https://github.com/TODO-AMASR">TODO-AMASR</a>. This is a student prototype, independent of the University of West Attica.</p>
+<p>Windows and mobile web screenshots use fictional coursework. This page runs in your browser without connecting to eClass or a student account.</p>
+</div></footer>
+<dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-bar"><span id="viewer-title"></span><button type="button" id="close">Close</button></div><div class="full"><img id="full-shot" alt=""></div></dialog>
+</body></html>
